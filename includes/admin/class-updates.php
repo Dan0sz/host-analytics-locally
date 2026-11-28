@@ -282,9 +282,10 @@ class CAOS_Admin_Updates {
 		global $pagenow;
 
 		/**
-		 * Don't do anything if we're on the Dashboard > Updates page.
+		 * Don't do anything if we're on the Dashboard > Updates page, or on Tools > Site Health, which would report
+		 * these entries as "plugins waiting to be updated" (critical).
 		 */
-		if ( $pagenow === 'update-core.php' ) {
+		if ( $pagenow === 'update-core.php' || $pagenow === 'site-health.php' ) {
 			return $transient;
 		}
 
