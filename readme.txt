@@ -78,6 +78,7 @@ N/A
 == Changelog ==
 
 = 5.0.4 =
+* Fixed: Site Health reported CAOS Pro as a plugin waiting to be updated (critical) whenever it was behind, even when WordPress couldn't update it.
 * Fixed: Gtag Wrapper (Minimal Analytics) sent custom gtag() event parameters without the ep./epn. prefixes, so GA4 dropped them. Currency is now sent as cu, nested parameters (e.g. items) are skipped and event_callback is called.
 
 = 5.0.3 =

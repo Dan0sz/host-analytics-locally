@@ -282,9 +282,18 @@ class CAOS_Admin_Updates {
 		global $pagenow;
 
 		/**
-		 * Don't do anything if we're on the Dashboard > Updates page.
+		 * Don't add entries on the Dashboard > Updates page, or on Tools > Site Health and during its weekly scheduled
+		 * check, which would report them as "plugins waiting to be updated" (critical). WordPress might have stored
+		 * them in the transient before, so remove those. Real updates (with a new_version) are kept.
 		 */
-		if ( $pagenow === 'update-core.php' ) {
+		if ( $pagenow === 'update-core.php' || $pagenow === 'site-health.php' || doing_action( 'wp_site_health_scheduled_check' ) ) {
+			foreach ( $this->premium_plugins as $plugin ) {
+				if ( is_object( $transient ) && isset( $transient->response[ $plugin[ 'basename' ] ] ) &&
+					empty( $transient->response[ $plugin[ 'basename' ] ]->new_version ) ) {
+					unset( $transient->response[ $plugin[ 'basename' ] ] );
+				}
+			}
+
 			return $transient;
 		}
 
