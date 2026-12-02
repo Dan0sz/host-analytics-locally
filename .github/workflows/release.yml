@@ -4,13 +4,17 @@ on:
   release:
     types: [ released ]
 
+permissions:
+  # Needed to upload the zip to the release.
+  contents: write
+
 jobs:
   tag:
     name: Release plugin
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - uses: actions/setup-node@v1
         with:
@@ -27,11 +31,7 @@ jobs:
           SLUG: host-analyticsjs-local
 
       - name: Attach asset to release
-        uses: actions/upload-release-asset@v1
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          upload_url: ${{ github.event.release.upload_url }}
-          asset_path: ${{github.workspace}}/host-analyticsjs-local.zip
-          asset_name: host-analyticsjs-local.zip
-          asset_content_type: application/zip
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" "$GITHUB_WORKSPACE/host-analyticsjs-local.zip" --repo "$GITHUB_REPOSITORY"
